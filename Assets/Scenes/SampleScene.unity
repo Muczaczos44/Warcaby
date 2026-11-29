@@ -761,6 +761,7 @@ MonoBehaviour:
   lobbyContainer: {fileID: 1106323609}
   lobbyItemPrefab: {fileID: 8562468191909675759, guid: 8cd9ec54f88d0bd41a8a3ac2d59ee333, type: 3}
   statusText: {fileID: 1591947967}
+  checkersBoard: {fileID: 0}
 --- !u!1 &769628859
 GameObject:
   m_ObjectHideFlags: 0
@@ -1773,6 +1774,75 @@ RectTransform:
   m_AnchoredPosition: {x: -242, y: -436.44}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1001 &1666826336
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 6305573018834204972, guid: 862bc58d74993324e99e2966aa253365, type: 3}
+      propertyPath: m_Name
+      value: CheckersPrefab
+      objectReference: {fileID: 0}
+    - target: {fileID: 6686215884754002838, guid: 862bc58d74993324e99e2966aa253365, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6686215884754002838, guid: 862bc58d74993324e99e2966aa253365, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6686215884754002838, guid: 862bc58d74993324e99e2966aa253365, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6686215884754002838, guid: 862bc58d74993324e99e2966aa253365, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.483
+      objectReference: {fileID: 0}
+    - target: {fileID: 6686215884754002838, guid: 862bc58d74993324e99e2966aa253365, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.375
+      objectReference: {fileID: 0}
+    - target: {fileID: 6686215884754002838, guid: 862bc58d74993324e99e2966aa253365, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 3.492
+      objectReference: {fileID: 0}
+    - target: {fileID: 6686215884754002838, guid: 862bc58d74993324e99e2966aa253365, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6686215884754002838, guid: 862bc58d74993324e99e2966aa253365, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6686215884754002838, guid: 862bc58d74993324e99e2966aa253365, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6686215884754002838, guid: 862bc58d74993324e99e2966aa253365, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6686215884754002838, guid: 862bc58d74993324e99e2966aa253365, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6686215884754002838, guid: 862bc58d74993324e99e2966aa253365, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6686215884754002838, guid: 862bc58d74993324e99e2966aa253365, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 862bc58d74993324e99e2966aa253365, type: 3}
 --- !u!1 &1984557372
 GameObject:
   m_ObjectHideFlags: 0
@@ -1782,8 +1852,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1984557374}
-  - component: {fileID: 1984557373}
   - component: {fileID: 1984557375}
+  - component: {fileID: 1984557373}
   m_Layer: 0
   m_Name: Board
   m_TagString: Untagged
@@ -1804,12 +1874,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CheckersBoard
   ShowTopMostFoldoutHeaderGroup: 1
-  tilePrefab: {fileID: 5574697784090952922, guid: 9ffe283dbab87f14ba23d0bfd1402adc, type: 3}
-  whitePiecePrefab: {fileID: 1538575550848062562, guid: c5dcdc41bf4ca9541bc5e2e317685c19, type: 3}
-  blackPiecePrefab: {fileID: 1538575550848062562, guid: c5dcdc41bf4ca9541bc5e2e317685c19, type: 3}
+  whitePiecePrefab: {fileID: 5622705404311635156, guid: 575e59d4cca17014e874da8d7d3ffa37, type: 3}
+  blackPiecePrefab: {fileID: 5975658194432069541, guid: 5b91b52e3b909694eb16120576682906, type: 3}
+  whiteKingPrefab: {fileID: 865132212036657487, guid: b801c746bf758d748933fd081f77bf8b, type: 3}
+  blackKingPrefab: {fileID: 9205937217608522818, guid: 1afdc693b97784448bda67820419ade2, type: 3}
+  pieceHeight: 0
+  boardStartXZ: {x: 0, y: 0}
+  tileSize: 1
   dragHeight: 1
+  pickRadius: 0.65
   wiggleSpeed: 7
   wiggleAmount: 5
+  showGridGizmos: 1
+  isSingleplayerMode: 0
   isWhiteTurn: 1
 --- !u!4 &1984557374
 Transform:
@@ -2101,3 +2178,4 @@ SceneRoots:
   - {fileID: 411018440}
   - {fileID: 646937754}
   - {fileID: 1985921836}
+  - {fileID: 1666826336}

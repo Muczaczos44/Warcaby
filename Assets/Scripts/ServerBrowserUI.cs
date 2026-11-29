@@ -21,22 +21,56 @@ public class ServerBrowserUI : MonoBehaviour
     [Header("Komunikaty")]
     [SerializeField] private TextMeshProUGUI statusText;
 
+    [Header("Singleplayer (Test)")]
+    [SerializeField] private CheckersBoard checkersBoard;
+
     private async void Start()
     {
-        createLobbyButton.onClick.AddListener(OnCreateLobbyClicked);
-        refreshButton.onClick.AddListener(OnRefreshListClicked);
-        
-        if (statusText != null) statusText.text = "Inicjalizacja usług sieciowych...";
-        
-        while (UnityServices.State != ServicesInitializationState.Initialized || 
-               AuthenticationService.Instance == null || 
-               !AuthenticationService.Instance.IsSignedIn)
+        if (checkersBoard == null)
         {
-            await Task.Delay(200); // Odczekaj 0.2 sekundy i sprawdź ponownie
+            checkersBoard = FindObjectOfType<CheckersBoard>();
         }
 
-        if (statusText != null) statusText.text = "Gotowy do gry!";
+        createLobbyButton.onClick.AddListener(OnCreateLobbyClicked);
+        refreshButton.onClick.AddListener(OnRefreshListClicked);
+
+        if (statusText != null) statusText.text = "Inicjalizacja usług sieciowych... (P = Singleplayer)";
+
+        while (UnityServices.State != ServicesInitializationState.Initialized ||
+               AuthenticationService.Instance == null ||
+               !AuthenticationService.Instance.IsSignedIn)
+        {
+            await Task.Delay(200);
+        }
+
+        if (statusText != null) statusText.text = "Gotowy do gry! (P = Singleplayer)";
         RefreshLobbyList();
+    }
+
+    private void Update()
+    {
+        if (!gameObject.activeInHierarchy) return;
+
+        bool typingInInput = lobbyNameInput != null && lobbyNameInput.isFocused;
+        if (!typingInInput && Input.GetKeyDown(KeyCode.P))
+        {
+            StartQuickSingleplayer();
+        }
+    }
+
+    private void StartQuickSingleplayer()
+    {
+        if (checkersBoard == null)
+        {
+            checkersBoard = FindObjectOfType<CheckersBoard>();
+        }
+
+        if (checkersBoard != null)
+        {
+            checkersBoard.StartSingleplayerMode();
+        }
+
+        gameObject.SetActive(false);
     }
 
     private async void OnCreateLobbyClicked()
@@ -71,7 +105,7 @@ public class ServerBrowserUI : MonoBehaviour
         if (!AuthenticationService.Instance.IsSignedIn) return;
 
         if (statusText != null) statusText.text = "Szukanie dostępnych serwerów...";
-        
+
         foreach (Transform child in lobbyContainer)
         {
             Destroy(child.gameObject);
@@ -81,7 +115,7 @@ public class ServerBrowserUI : MonoBehaviour
 
         if (lobbies.Count == 0)
         {
-            if (statusText != null) statusText.text = "Brak dostępnych serwerów. Stwórz własny pokój!";
+            if (statusText != null) statusText.text = "Brak dostępnych serwerów. Stwórz własny pokój! (P = Singleplayer)";
             return;
         }
 
@@ -90,7 +124,7 @@ public class ServerBrowserUI : MonoBehaviour
         foreach (Lobby lobby in lobbies)
         {
             GameObject item = Instantiate(lobbyItemPrefab, lobbyContainer);
-            
+
             TextMeshProUGUI itemText = item.GetComponentInChildren<TextMeshProUGUI>();
             if (itemText != null)
             {
@@ -104,7 +138,7 @@ public class ServerBrowserUI : MonoBehaviour
                 {
                     if (statusText != null) statusText.text = $"Łączenie z pokojem: {lobby.Name}...";
                     bool success = await LobbyManager.Instance.JoinLobbyById(lobby.Id);
-                    
+
                     if (success)
                     {
                         gameObject.SetActive(false);
